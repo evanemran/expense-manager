@@ -223,12 +223,15 @@ class _CategoryBudgetCard extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    Text(
-                      category.name,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.ink,
+                    Flexible(
+                      child: Text(
+                        category.name,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                        ),
                       ),
                     ),
                     if (over) ...[
@@ -256,13 +259,18 @@ class _CategoryBudgetCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                cap == null
-                    ? 'No cap'
-                    : '${formatMoney(spent, currency)} / ${formatMoney(cap!, currency)}',
-                style: const TextStyle(
-                  color: AppColors.mutedDark,
-                  fontWeight: FontWeight.w500,
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  cap == null
+                      ? 'No cap'
+                      : '${formatMoney(spent, currency)} / ${formatMoney(cap!, currency)}',
+                  textAlign: TextAlign.right,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.mutedDark,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

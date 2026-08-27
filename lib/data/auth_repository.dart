@@ -9,11 +9,14 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepository {
   AuthRepository({FirebaseAuth? auth, GoogleSignIn? googleSignIn})
-    : _auth = auth ?? FirebaseAuth.instance,
-      _googleSignIn = googleSignIn ?? GoogleSignIn();
+    : _authOverride = auth,
+      _googleOverride = googleSignIn;
 
-  final FirebaseAuth _auth;
-  final GoogleSignIn _googleSignIn;
+  final FirebaseAuth? _authOverride;
+  final GoogleSignIn? _googleOverride;
+
+  FirebaseAuth get _auth => _authOverride ?? FirebaseAuth.instance;
+  GoogleSignIn get _googleSignIn => _googleOverride ?? GoogleSignIn();
 
   Stream<User?> authState() => _auth.authStateChanges();
 

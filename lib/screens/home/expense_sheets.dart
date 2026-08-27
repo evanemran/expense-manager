@@ -179,17 +179,21 @@ class _AddExpenseSheetState extends ConsumerState<AddExpenseSheet> {
           const SizedBox(height: 14),
           Row(
             children: [
-              _MetaLink(
-                icon: Icons.calendar_today_outlined,
-                label: dateLabel,
-                onTap: _pickDate,
+              Expanded(
+                child: _MetaLink(
+                  icon: Icons.calendar_today_outlined,
+                  label: dateLabel,
+                  onTap: _pickDate,
+                ),
               ),
               const SizedBox(width: 18),
-              _MetaLink(
-                icon: Icons.edit_outlined,
-                label: _note ?? 'Add note',
-                muted: _note == null,
-                onTap: _editNote,
+              Expanded(
+                child: _MetaLink(
+                  icon: Icons.edit_outlined,
+                  label: _note ?? 'Add note',
+                  muted: _note == null,
+                  onTap: _editNote,
+                ),
               ),
             ],
           ),
@@ -408,17 +412,21 @@ class _ExpenseDetailSheetState extends ConsumerState<ExpenseDetailSheet> {
           const SizedBox(height: 16),
           Row(
             children: [
-              _MetaLink(
-                icon: Icons.calendar_today_outlined,
-                label: '$datePrefix, $time',
-                onTap: _pickDate,
+              Expanded(
+                child: _MetaLink(
+                  icon: Icons.calendar_today_outlined,
+                  label: '$datePrefix, $time',
+                  onTap: _pickDate,
+                ),
               ),
               const SizedBox(width: 18),
-              _MetaLink(
-                icon: Icons.edit_outlined,
-                label: _note ?? 'Add note',
-                muted: _note == null,
-                onTap: _editNote,
+              Expanded(
+                child: _MetaLink(
+                  icon: Icons.edit_outlined,
+                  label: _note ?? 'Add note',
+                  muted: _note == null,
+                  onTap: _editNote,
+                ),
               ),
             ],
           ),
@@ -469,16 +477,18 @@ class _MetaLink extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 16, color: AppColors.mutedDark),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: muted ? AppColors.muted : AppColors.ink,
+          Expanded(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: muted ? AppColors.muted : AppColors.ink,
+              ),
             ),
           ),
         ],
